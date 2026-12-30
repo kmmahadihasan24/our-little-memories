@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bestie Forever 💜</title>
+<link href="https://fonts.googleapis.com/css2?family=Galada&family=Baloo+Da+2:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* ===== ডিজাইন: রং বদলাতে --c1 --c2 --c3 বদলাও। নিচের নিয়ম ওপরেরটাকে বাতিল করে ===== */
+:root{--ink:#2b1b4a;--paper:#fffdf7;--violet:#6d3fd1;--berry:#c22f78;--tape:#f6d65ccc;--sky:#bfe3f2}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Baloo Da 2',sans-serif;color:var(--ink);background:#d9ccf3 radial-gradient(#fff9 1.5px,transparent 2px) 0 0/22px 22px;min-height:100vh;line-height:1.7;overflow-x:hidden}
+h1,h2,h3{font-family:Galada,'Baloo Da 2',cursive;font-weight:400;color:var(--violet)}
+h1{font-size:36px}h2{font-size:26px;margin-bottom:8px}
+.screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:28px;text-align:center}
+#app{display:none;padding-bottom:90px}
+header{text-align:center;padding:20px 15px 0}
+.container{max-width:560px;margin:auto;padding:16px}
+.card{background:var(--paper) repeating-linear-gradient(transparent 0 31px,#6d3fd11c 31px 32px);padding:28px 18px 20px;margin:34px 0;box-shadow:3px 5px 0 #2b1b4a33;position:relative;transform:rotate(-.7deg);scroll-margin-top:20px}
+.card:nth-of-type(even){transform:rotate(.7deg)}
+.card::before{content:"";position:absolute;top:-12px;left:50%;width:100px;height:26px;background:var(--tape);transform:translateX(-50%) rotate(-3deg)}
+.center,.hero{text-align:center}
+.profile{width:220px;height:255px;object-fit:cover;padding:12px 12px 44px;background:#fff;box-shadow:4px 7px 0 #2b1b4a33;transform:rotate(-4deg);margin:10px 0 18px}
+button{font:600 15px 'Baloo Da 2',sans-serif;cursor:pointer;border:2px solid var(--ink);border-radius:8px;padding:9px 18px;margin:10px 4px 4px 0;background:var(--violet);color:#fff;box-shadow:3px 4px 0 var(--ink)}
+button:active{transform:translate(3px,4px);box-shadow:none}
+button.light{background:var(--paper);color:var(--ink)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:var(--sky);padding:12px;text-align:center;margin-top:8px}
+.stat strong{display:block;font-size:23px;color:var(--berry)}
+textarea{width:100%;min-height:90px;padding:12px;margin-top:8px;font:15px 'Baloo Da 2',sans-serif;color:var(--ink);background:#fff;border:2px dashed var(--violet)}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:14px}
+.gallery img{width:100%;height:170px;object-fit:cover;background:#fff;padding:7px 7px 28px;box-shadow:2px 4px 8px #2b1b4a55;transform:rotate(-3deg);cursor:pointer}
+.gallery img:nth-child(even){transform:rotate(3deg)}
+.message{display:none;background:#ffe3ee;border:2px dashed var(--berry);padding:16px;margin-top:14px;white-space:pre-line}
+audio{width:100%;margin-top:12px}
+.entry{background:var(--sky);padding:12px;margin-top:10px;overflow-wrap:anywhere}
+label{display:block;margin:8px 0}
+footer{text-align:center;padding:20px}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-around;padding:8px 3px;background:var(--paper);border-top:2px solid var(--ink);z-index:10}
+nav a{color:var(--ink);text-decoration:none;font-size:12px;text-align:center}
+nav span{display:block;font-size:19px}
+#lightbox{display:none;position:fixed;inset:0;background:#000e;z-index:30;align-items:center;justify-content:center;padding:15px}
+#lightbox img{max-width:100%;max-height:85vh}
+section[data-page][hidden]{display:none}
+nav a.on{color:var(--berry);font-weight:600}
+</style>
+<style>
+:root{--c1:#12002f;--c2:#8b2cf5;--c3:#ff3dbb}
+[data-k]{white-space:pre-line}
+body{color:#fff;background:linear-gradient(135deg,var(--c1),var(--c2),var(--c1),var(--c3));background-size:300% 300%;animation:flow 16s ease infinite}
+@keyframes flow{50%{background-position:100% 100%}}
+h1,h2,h3{color:#fff;text-shadow:0 0 10px var(--c3),0 0 26px var(--c2)}
+.card{background:#ffffff14;backdrop-filter:blur(10px);border:1px solid #ffffff40;border-radius:22px;box-shadow:0 0 14px var(--c3),0 0 36px var(--c2);transform:none!important}
+.card::before{display:none}
+.profile{border-radius:50%;width:200px;height:200px;padding:5px;background:linear-gradient(45deg,var(--c2),var(--c3));box-shadow:0 0 22px var(--c3),0 0 55px var(--c2);transform:none}
+button,button.light{background:linear-gradient(100deg,var(--c2),var(--c3));color:#fff;border:0;border-radius:30px;box-shadow:0 0 16px var(--c3)}
+.stat,.entry,.message{background:#0005;color:#fff;border:1px solid var(--c3);border-radius:14px}
+.stat strong,nav a.on{color:#fff;text-shadow:0 0 10px var(--c3)}
+textarea{background:#0006;color:#fff;border:1px solid var(--c3);border-radius:14px}
+.gallery img{border-radius:16px;padding:3px;background:linear-gradient(45deg,var(--c2),var(--c3));box-shadow:0 0 16px var(--c3);transform:none!important}
+nav{background:#10001fdd;border-top:1px solid var(--c3);box-shadow:0 0 20px var(--c3)}
+nav a{color:#fff}
+@media(prefers-reduced-motion:reduce){body{animation:none}}
+</style>
+<style>
+.off{display:none!important}
+#gate{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:25px;text-align:center;background:linear-gradient(135deg,var(--c1),var(--c2))}
+#gate[hidden]{display:none}
+#code{width:100%;padding:12px;border-radius:14px;font-size:18px;text-align:center}
+#menu a{display:block;margin:14px 0;padding:16px;text-align:center;color:#fff;text-decoration:none;font-size:19px;font-weight:600;border-radius:18px;background:#ffffff14;border:1px solid var(--c3);box-shadow:0 0 14px var(--c2)}
+#menu[hidden]{display:none}
+</style>
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#12002f">
+</head>
+<body>
+<!-- ===== স্প্ল্যাশ স্ক্রিন: splash.jpg রাখলে সেই ছবি, না থাকলে অ্যাপ আইকন ===== -->
+<div id="splash"><img src="splash.jpg" alt="" onerror="this.onerror=null;this.src='icon-512.png'"><h1>Bestie Forever</h1></div>
+<style>
+#splash{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;background:linear-gradient(135deg,#12002f,#8b2cf5,#ff3dbb);animation:bye .6s 2.4s forwards}
+#splash img{width:240px;height:240px;object-fit:cover;border-radius:50px;box-shadow:0 0 30px #ff3dbb,0 0 70px #fff6}
+@keyframes bye{to{opacity:0;visibility:hidden}}
+</style>
+<script>setTimeout(()=>document.getElementById("splash").remove(),3100);</script>
+<!-- ===== সিক্রেট কোড স্ক্রিন ===== -->
+<div id="gate"><div class="card"><h2>🔐 সিক্রেট কোড</h2><input id="code" type="password" autocomplete="off"><button id="unlock">খোলো</button><p id="gateMsg">লোড হচ্ছে...</p></div></div>
+
+<!-- ===== ওয়েলকাম স্ক্রিন ===== -->
+<section class="screen" id="welcomeScreen">
+<div class="card">
+<div style="font-size:60px">💌</div>
+<h1 data-k="t01">Welcome Sagorika!</h1>
+<p data-k="t02">A Beautiful Friendship<br>A Thousand Memories</p>
+<button onclick="enterApp()" data-k="t03">Enter My World 💖</button>
+<p style="font-size:12px;opacity:.8">প্রবেশ করলে অ্যাডমিন সময়টা দেখতে পাবে।</p>
+</div>
+</section>
+
+<!-- ===== মূল ওয়েবসাইট: প্রতিটা <section> একটা আলাদা পেজ ===== -->
+<div id="app">
+<header>
+<h1 data-k="t04">💜 Bestie Forever</h1>
+<p data-k="t05">A Beautiful Friendship, A Thousand Memories</p>
+</header>
+
+<main class="container">
+<section data-page="home" class="hero" id="home">
+<img class="profile" src="sagorika.png" alt="Sagorika" onerror="this.onerror=null;this.src='https://placehold.co/300x300/542477/ffffff?text=Sagorika'">
+<h2 data-k="t06">Hey, Sagorika! 💗</h2>
+<p>তোমার জন্য ছোট্ট একটা সুন্দর পৃথিবী...</p>
+<p data-k="t07">কিছু মানুষ জীবনে আসে, আর সাধারণ মুহূর্তগুলোকে স্মৃতিতে পরিণত করে।</p>
+<button onclick="location.hash='memories'" data-k="t08">Our Memories ✨</button>
+</section>
+
+<section data-page="home" class="card center">
+<h2 data-k="t09">♾️ Our Friendship</h2>
+<div class="grid">
+<div class="stat"><strong data-k="t10">∞</strong><b data-k="t11">Forever</b></div>
+<div class="stat"><strong data-k="t12">No End</strong><b data-k="t13">Our Bond</b></div>
+</div>
+<p data-k="t14">No Beginning, No Ending. Just Forever! 💜</p>
+</section>
+
+<section data-page="home" class="card center">
+<h2 data-k="t15">🎂 Sagorika's Birthday</h2>
+<p>২৫ জানুয়ারি — তোমার বিশেষ দিন!</p>
+<div class="stat"><strong id="birthdayCount"></strong><span id="birthdayText"></span></div>
+<p>২৫ জানুয়ারি ২০০৯</p>
+</section>
+
+<section data-page="message" class="card" id="messageCard">
+<h2 data-k="t16">💌 A Secret Message</h2>
+<p data-k="t17">তোর জন্য একটা বিশেষ মেসেজ...</p>
+<button onclick="revealMessage()" data-k="t18">Open My Message 💌</button>
+<div class="message" id="secretMessage"></div>
+</section>
+
+<section data-page="memories" class="card" id="memories">
+<h2 data-k="t19">📸 Memories Gallery</h2>
+<p data-k="t20">কিছু মুহূর্ত, কিছু স্মৃতি...</p>
+<div class="gallery">
+<img src="memory1.jpg" alt="Memory 1" onclick="openPhoto(this)" onerror="this.style.display='none'">
+<img src="memory2.jpg" alt="Memory 2" onclick="openPhoto(this)" onerror="this.style.display='none'">
+<img src="memory3.jpg" alt="Memory 3" onclick="openPhoto(this)" onerror="this.style.display='none'">
+<img src="memory4.jpg" alt="Memory 4" onclick="openPhoto(this)" onerror="this.style.display='none'">
+</div>
+</section>
+
+<section data-page="memories" class="card">
+<h2 data-k="t21">🎵 Our Music Corner</h2>
+<p data-k="t22">একটু গান, একটু স্মৃতি...</p>
+<audio controls loop src="hua hai aj pehlibar.mp3"></audio>
+</section>
+
+<section data-page="diary" class="card" id="diary">
+<h2 data-k="t23">📖 Digital Diary</h2>
+<p data-k="t24">তোমার মনের কথা বা স্মৃতি লিখে রাখো।</p>
+<textarea id="diaryInput" placeholder="আজকের স্মৃতিটা লিখে রাখো..."></textarea>
+<button onclick="saveDiary()" data-k="t25">Save Memory 💜</button>
+<div id="diaryList"></div>
+</section>
+
+<section data-page="surprise" class="card">
+<h2 data-k="t26">🎀 Friendship Quiz</h2>
+<p data-k="t27">আমাদের বন্ধুত্বের সবচেয়ে সুন্দর বিষয় কোনটি?</p>
+<button class="light" onclick="quizAnswer(0)" data-k="t28">বিশ্বাস</button>
+<button class="light" onclick="quizAnswer(1)" data-k="t29">হাসি ও মজা</button>
+<button class="light" onclick="quizAnswer(2)" data-k="t30">সবগুলোই</button>
+<p id="quizResult"></p>
+</section>
+
+<section data-page="surprise" class="card" id="surpriseCard">
+<h2 data-k="t31">🎁 A Little Surprise</h2>
+<p data-k="t32">তোর জন্য একটা বিশেষ বার্তা আছে...</p>
+<button onclick="surprise()" data-k="t33">Open Surprise 🎉</button>
+<div class="message" id="surprise"></div>
+</section>
+
+<section data-page="surprise" class="card">
+<h2 data-k="t34">🤝 Our Friendship Promises</h2>
+<label><input type="checkbox"> সবসময় একে অপরকে সম্মান করব।</label>
+<label><input type="checkbox"> ভুল বোঝাবুঝি হলে কথা বলে সমাধান করব।</label>
+<label><input type="checkbox"> একে অপরের ভালো চাইব।</label>
+<label><input type="checkbox"> সুন্দর স্মৃতিগুলো মনে রাখব।</label>
+</section>
+
+<footer>
+<h3 data-k="t35">Bestie Forever 💜</h3>
+<p data-k="t36">Made with friendship by Mahadi<br>For Sagorika Jannat ✨</p>
+</footer>
+</main>
+
+<!-- ===== নিচের মেনু ===== -->
+<nav>
+<a href="#home"><span>🏠</span><b data-k="t37">Home</b></a>
+<a href="#memories"><span>📸</span><b data-k="t38">Memories</b></a>
+<a href="#message"><span>💌</span><b data-k="t39">Message</b></a>
+<a href="#diary"><span>📖</span><b data-k="t40">Diary</b></a>
+<a href="#surprise"><span>🎁</span><b data-k="t41">Surprise</b></a>
+</nav>
+</div>
+
+<div id="lightbox" onclick="this.style.display='none'">
+<img id="largePhoto" src="" alt="Memory">
+</div>
+
+
+<!-- ===== শুরুর লেখা, ছবি, গান, রং: অ্যাডমিন থেকে একবার সেভ করলে সেভ করা তথ্যই দেখাবে ===== -->
+<script>
+window.SITE={
+ "message": "প্রিয় সাগরিকা (পেত্নী), 💜\n\nজানিস, জীবনের পথে কত মানুষের সঙ্গেই তো পরিচয় হয়, কত মানুষ আসে আবার সময়ের সঙ্গে হারিয়েও যায়। কিন্তু কিছু মানুষ থাকে, যারা অজান্তেই মনের একটা বিশেষ জায়গা দখল করে নেয়। তুই ঠিক তেমনই একজন।\n\nহয়তো আমাদের কখনো অভিমান হয়, কখনো মন খারাপ, কখনো ছোটখাটো ভুল বোঝাবুঝিও হয়। তবুও চাই, এসবের ঊর্ধ্বে আমাদের বন্ধুত্বটা সুন্দরভাবে টিকে থাকুক।\n\nআমি চাই, তোর জীবনের প্রতিটি সকাল নতুন আশার আলো নিয়ে আসুক। তোর মুখের হাসিটা কখনো হারিয়ে না যাক। তোর ছোট-বড় সব স্বপ্ন একদিন পূরণ হোক। জীবনের প্রতিটি পথে তুই খুঁজে পাস সুখ, শান্তি আর সফলতা।\n\nএকটা কথা মনে রাখিস, সময়ের সঙ্গে অনেক কিছু বদলে যেতে পারে, কিন্তু আমাদের একসঙ্গে কাটানো সুন্দর মুহূর্তগুলো যেন কখনো পুরোনো না হয়।\n\nতুই ভালো থাকিস, নিজের যত্ন নিস আর সবসময় হাসিখুশি থাকিস।\n\nকিছু বন্ধুত্বের কোনো বিশেষ সংজ্ঞা হয় না, শুধু মনের মধ্যে তাদের জন্য একটা সুন্দর জায়গা থাকে। তুই আমার কাছে তেমনই একজন বন্ধু। 🌸\n\n— ইতি,\nতোর বন্ধু মাহাদী 💜",
+ "surprises": [
+  "তোর হাসিটা সবসময় এমনই সুন্দর থাকুক! 💜",
+  "তোর জীবনে আসুক অনেক আনন্দ ও সফলতা! ✨",
+  "বন্ধুত্ব মানে বিশ্বাস, সম্মান আর সুন্দর স্মৃতি। 🤝",
+  "You are a wonderful friend, Sagorika! 🌸",
+  "Keep smiling and keep shining! 💗",
+  "এই ছোট্ট জগৎটা শুধু তোর জন্য! 🎀"
+ ],
+ "photos": [
+  "memory1.jpg",
+  "memory2.jpg",
+  "memory3.jpg",
+  "memory4.jpg"
+ ],
+ "music": "hua hai aj pehlibar.mp3",
+ "texts": {
+  "t01": "Welcome Sagorika!",
+  "t02": "A Beautiful Friendship\nA Thousand Memories",
+  "t03": "Enter My World 💖",
+  "t04": "💜 Bestie Forever",
+  "t05": "A Beautiful Friendship, A Thousand Memories",
+  "t06": "Hey, Sagorika! 💗",
+  "t07": "কিছু মানুষ জীবনে আসে, আর সাধারণ মুহূর্তগুলোকে স্মৃতিতে পরিণত করে।",
+  "t08": "Our Memories ✨",
+  "t09": "♾️ Our Friendship",
+  "t10": "∞",
+  "t11": "Forever",
+  "t12": "No End",
+  "t13": "Our Bond",
+  "t14": "No Beginning, No Ending. Just Forever! 💜",
+  "t15": "🎂 Sagorika's Birthday",
+  "t16": "💌 A Secret Message",
+  "t17": "তোর জন্য একটা বিশেষ মেসেজ...",
+  "t18": "Open My Message 💌",
+  "t19": "📸 Memories Gallery",
+  "t20": "কিছু মুহূর্ত, কিছু স্মৃতি...",
+  "t21": "🎵 Our Music Corner",
+  "t22": "একটু গান, একটু স্মৃতি...",
+  "t23": "📖 Digital Diary",
+  "t24": "তোমার মনের কথা বা স্মৃতি লিখে রাখো।",
+  "t25": "Save Memory 💜",
+  "t26": "🎀 Friendship Quiz",
+  "t27": "আমাদের বন্ধুত্বের সবচেয়ে সুন্দর বিষয় কোনটি?",
+  "t28": "বিশ্বাস",
+  "t29": "হাসি ও মজা",
+  "t30": "সবগুলোই",
+  "t31": "🎁 A Little Surprise",
+  "t32": "তোর জন্য একটা বিশেষ বার্তা আছে...",
+  "t33": "Open Surprise 🎉",
+  "t34": "🤝 Our Friendship Promises",
+  "t35": "Bestie Forever 💜",
+  "t36": "Made with friendship by Mahadi\nFor Sagorika Jannat ✨",
+  "t37": "Home",
+  "t38": "Memories",
+  "t39": "Message",
+  "t40": "Diary",
+  "t41": "Surprise",
+  "quizRight": "একদম ঠিক! আমাদের বন্ধুত্বের সবকিছুই সুন্দর! 💜",
+  "quizWrong": "সুন্দর উত্তর! তবে সবগুলোই আমাদের বন্ধুত্বের অংশ। 😊",
+  "until": "Until Sagorika's Birthday",
+  "greet": "শুভ জন্মদিন, সাগরিকা!",
+  "placeholder": "আজকের স্মৃতিটা লিখে রাখো...",
+  "del_": "Delete",
+  "love": "Love U dost 💜"
+ },
+ "colors": [
+  "#12002f",
+  "#8b2cf5",
+  "#ff3dbb"
+ ]
+};
+</script>
+
+<script>
+document.getElementById("secretMessage").textContent=SITE.message;
+document.querySelectorAll(".gallery img").forEach((im,i)=>{
+if(SITE.photos[i]){im.style.display="";im.src=SITE.photos[i];}else im.style.display="none";
+});
+document.querySelector("audio").src=SITE.music;
+const $=id=>document.getElementById(id);
+const surprises=SITE.surprises;
+function enterApp(){
+$("welcomeScreen").style.display="none";
+$("app").style.display="block";
+window.scrollTo(0,0);
+}
+function revealMessage(){$("secretMessage").style.display="block";}
+function surprise(){
+$("surprise").textContent=SITE.surprises[Math.floor(Math.random()*SITE.surprises.length)];
+$("surprise").style.display="block";
+}
+function quizAnswer(a){
+$("quizResult").textContent=a===2?SITE.texts.quizRight:SITE.texts.quizWrong;
+}
+function openPhoto(img){
+$("largePhoto").src=img.src;
+$("lightbox").style.display="flex";
+}
+function updateBirthday(){
+const n=new Date();
+const today=new Date(n.getFullYear(),n.getMonth(),n.getDate());
+const [,m,d]=(SITE.birthday||"2009-01-25").split("-").map(Number);
+const next=new Date(n.getFullYear(),m-1,d);
+if(today>next) next.setFullYear(n.getFullYear()+1);
+const days=Math.round((next-today)/86400000);
+$("birthdayCount").textContent=days===0?"🎉":days+" Days";
+$("birthdayText").textContent=days===0?SITE.texts.greet:SITE.texts.until;
+}
+function getDiaries(){
+try{return JSON.parse(localStorage.getItem("bestieDiaries"))||[];}catch(e){return [];}
+}
+function setDiaries(d){
+try{localStorage.setItem("bestieDiaries",JSON.stringify(d));return true;}
+catch(e){alert("লেখাটা সেভ করা যায়নি।");return false;}
+}
+function saveDiary(){
+const value=$("diaryInput").value.trim();
+if(!value){alert("আগে কিছু লিখে নাও!");return;}
+const d=getDiaries();
+d.unshift({text:value,date:new Date().toLocaleString("bn-BD")});
+if(setDiaries(d)){$("diaryInput").value="";displayDiaries();}
+}
+function displayDiaries(){
+$("diaryList").innerHTML="";
+getDiaries().forEach((item,i)=>{
+const div=document.createElement("div");
+div.className="entry";
+const date=document.createElement("small");
+date.textContent=item.date;
+const text=document.createElement("p");
+text.textContent=item.text;
+const btn=document.createElement("button");
+btn.className="light";
+btn.textContent=SITE.texts.del_;
+btn.onclick=()=>{const d=getDiaries();d.splice(i,1);setDiaries(d);displayDiaries();};
+div.append(date,text,btn);
+$("diaryList").appendChild(div);
+});
+}
+function showPage(){
+const names=["home","friend","home","message","memories","music","diary","quiz","surprise","promises"];
+const list=[...document.querySelectorAll("section[data-page]")];
+list.forEach((s,i)=>s.dataset.page=names[i]||"extra"+(i-names.length));
+let p=location.hash.slice(1);
+if(!list.some(s=>s.dataset.page===p&&!s.classList.contains("off"))) p="home";
+list.forEach(s=>s.hidden=s.dataset.page!==p);
+let menu=document.getElementById("menu");
+if(!menu){menu=document.createElement("div");menu.id="menu";document.querySelector("main footer").before(menu);}
+menu.innerHTML="";
+list.filter(s=>s.dataset.page!=="home"&&!s.classList.contains("off")).forEach(s=>{
+const a=document.createElement("a");a.href="#"+s.dataset.page;
+a.textContent=s.querySelector("h2").textContent;menu.append(a);
+});
+menu.hidden=p!=="home";
+document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.hash==="#"+p));
+window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",showPage);
+showPage();
+const DEFAULTS={"love": "Love U dost 💜", "t01": "Welcome Sagorika!", "t02": "A Beautiful Friendship\nA Thousand Memories", "t03": "Enter My World 💖", "t04": "💜 Bestie Forever", "t05": "A Beautiful Friendship, A Thousand Memories", "t06": "Hey, Sagorika! 💗", "t07": "কিছু মানুষ জীবনে আসে, আর সাধারণ মুহূর্তগুলোকে স্মৃতিতে পরিণত করে।", "t08": "Our Memories ✨", "t09": "♾️ Our Friendship", "t10": "∞", "t11": "Forever", "t12": "No End", "t13": "Our Bond", "t14": "No Beginning, No Ending. Just Forever! 💜", "t15": "🎂 Sagorika's Birthday", "t16": "💌 A Secret Message", "t17": "তোর জন্য একটা বিশেষ মেসেজ...", "t18": "Open My Message 💌", "t19": "📸 Memories Gallery", "t20": "কিছু মুহূর্ত, কিছু স্মৃতি...", "t21": "🎵 Our Music Corner", "t22": "একটু গান, একটু স্মৃতি...", "t23": "📖 Digital Diary", "t24": "তোমার মনের কথা বা স্মৃতি লিখে রাখো।", "t25": "Save Memory 💜", "t26": "🎀 Friendship Quiz", "t27": "আমাদের বন্ধুত্বের সবচেয়ে সুন্দর বিষয় কোনটি?", "t28": "বিশ্বাস", "t29": "হাসি ও মজা", "t30": "সবগুলোই", "t31": "🎁 A Little Surprise", "t32": "তোর জন্য একটা বিশেষ বার্তা আছে...", "t33": "Open Surprise 🎉", "t34": "🤝 Our Friendship Promises", "t35": "Bestie Forever 💜", "t36": "Made with friendship by Mahadi\nFor Sagorika Jannat ✨", "t37": "Home", "t38": "Memories", "t39": "Message", "t40": "Diary", "t41": "Surprise", "quizRight": "একদম ঠিক! আমাদের বন্ধুত্বের সবকিছুই সুন্দর! 💜", "quizWrong": "সুন্দর উত্তর! তবে সবগুলোই আমাদের বন্ধুত্বের অংশ। 😊", "until": "Until Sagorika's Birthday", "greet": "শুভ জন্মদিন, সাগরিকা!", "placeholder": "আজকের স্মৃতিটা লিখে রাখো...", "del_": "Delete"};
+function applyMore(){
+const all=s=>document.querySelectorAll(s);
+const ic=SITE.icons||[];
+[...all("nav span"),document.querySelector("#welcomeScreen .card>div")].forEach((e,i)=>{if(ic[i])e.textContent=ic[i];});
+all(".extra").forEach(e=>e.remove());
+all("section[data-page]").forEach((s,i)=>s.classList.toggle("off",(SITE.hidden||[]).includes(i)));
+(SITE.extra||[]).forEach(line=>{
+const parts=line.split("|").map(x=>x.trim());
+if(parts.length>2&&["home","memories","message","diary","surprise"].includes(parts[0])) parts.shift();
+const [title,...text]=parts;
+const s=document.createElement("section"),t=document.createElement("h2"),p=document.createElement("p");
+s.className="card extra";s.dataset.page="extra";t.textContent=title||"";p.textContent=text.join("|");
+s.append(t,p);document.querySelector("main footer").before(s);
+});
+showPage();
+}
+function applySite(){
+const q=s=>document.querySelector(s);
+SITE.texts={...DEFAULTS,...SITE.texts};
+document.querySelectorAll("[data-k]").forEach(e=>e.textContent=SITE.texts[e.dataset.k]);
+$("diaryInput").placeholder=SITE.texts.placeholder;
+(SITE.colors||[]).forEach((c,i)=>document.documentElement.style.setProperty("--c"+(i+1),c));
+if(SITE.tagline) q(".hero h2+p").textContent=SITE.tagline;
+if(SITE.profile) q(".profile").src=SITE.profile;
+if(SITE.promises){
+const card=document.querySelectorAll("section[data-page]")[9];
+card.querySelectorAll("label").forEach(l=>l.remove());
+SITE.promises.forEach(t=>{
+const l=document.createElement("label"),c=document.createElement("input");
+c.type="checkbox";l.append(c," "+t);card.append(l);
+});
+}
+const g=q(".gallery");g.innerHTML="";
+SITE.photos.forEach(src=>{
+const i=new Image();i.src=src;i.alt="Memory";
+i.onclick=()=>openPhoto(i);i.onerror=()=>i.remove();g.append(i);
+});
+if(SITE.birthday){
+const [y,m,d]=SITE.birthday.split("-").map(Number),date=new Date(y,m-1,d);
+const p=$("birthdayText").closest("section").querySelectorAll(":scope>p");
+const f={day:"numeric",month:"long"};
+p[0].textContent=date.toLocaleDateString("bn-BD",f)+" — তোমার বিশেষ দিন!";
+p[1].textContent=date.toLocaleDateString("bn-BD",{...f,year:"numeric"});
+}
+$("secretMessage").textContent=SITE.message;
+const au=q("audio");
+const songs=(SITE.songs&&SITE.songs.length?SITE.songs:[SITE.music]).map(x=>{const i=x.indexOf("|");return i<0?[x.trim(),x.trim()]:[x.slice(0,i).trim(),x.slice(i+1).trim()];});
+let box=document.getElementById("songs");
+if(!box){box=document.createElement("div");box.id="songs";au.after(box);}
+box.innerHTML="";
+songs.forEach(([name,src])=>{
+const b=document.createElement("button");b.textContent="🎵 "+name;
+b.onclick=()=>{au.src=src;au.play().catch(()=>alert("গানটা চালানো যায়নি"));};
+box.append(b);
+});
+if(!songs.some(s=>s[1]===au.getAttribute("src"))) au.src=songs[0][1];
+applyMore();
+}
+applySite();
+updateBirthday();
+setInterval(updateBirthday,60000);
+displayDiaries();
+</script>
+
+<!-- ===== Firebase কনফিগ: নিজের প্রজেক্ট বদলালে শুধু এখানে বদলাও (index.html ও admin.html দুই জায়গায়) ===== -->
+<script>
+window.FB_CONFIG={
+  apiKey:"AIzaSyAu52M49yUK4M2YNVNN84OtakwNsk14Y3k",
+  authDomain:"our-little-memories-ee257.firebaseapp.com",
+  projectId:"our-little-memories-ee257",
+  storageBucket:"our-little-memories-ee257.firebasestorage.app",
+  messagingSenderId:"83205649903",
+  appId:"1:83205649903:web:36bc6a1de94405766db21a"
+};
+</script>
+
+<!-- ===== Firebase-এর কাজ (পড়া/সেভ) ===== -->
+<script type="module">
+const V="https://www.gstatic.com/firebasejs/13.4.0/";
+const {initializeApp}=await import(V+"firebase-app.js");
+const {getFirestore,doc,collection,onSnapshot}=await import(V+"firebase-firestore.js");
+const gateEl=document.getElementById("gate"),msg=document.getElementById("gateMsg");
+const hash=async t=>[...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t)))].map(b=>b.toString(16).padStart(2,"0")).join("");
+let open="";
+try{open=sessionStorage.getItem("open")||"";}catch(e){}
+function gate(){gateEl.hidden=!SITE.lock||open===SITE.lock;msg.textContent="";}
+document.getElementById("unlock").onclick=async()=>{
+const x=await hash(document.getElementById("code").value.trim());
+if(x!==SITE.lock){msg.textContent="কোড মেলেনি";return;}
+open=x;try{sessionStorage.setItem("open",x);}catch(e){}
+gate();
+};
+const db=getFirestore(initializeApp(window.FB_CONFIG));
+const {addDoc,serverTimestamp}=await import(V+"firebase-firestore.js");
+let logged=false;
+document.querySelector('[onclick="enterApp()"]').addEventListener("click",()=>{
+if(logged) return;
+logged=true;
+addDoc(collection(db,"visits"),{at:serverTimestamp()}).catch(()=>{});
+});
+const {getDoc}=await import(V+"firebase-firestore.js");
+const cache={};
+onSnapshot(collection(db,"songs"),s=>{
+const au=document.querySelector("audio");
+let box=document.getElementById("cloud");
+if(!box){box=document.createElement("div");box.id="cloud";au.parentNode.append(box);}
+box.innerHTML="";
+s.forEach(x=>{
+const {name,n,type}=x.data(),b=document.createElement("button");
+b.textContent="🎶 "+name;
+b.onclick=async()=>{
+try{
+if(!cache[x.id]){
+b.textContent="লোড হচ্ছে...";
+const parts=await Promise.all([...Array(n)].map((_,i)=>getDoc(doc(db,"chunks",x.id+"_"+i))));
+const bin=atob(parts.map(p=>p.data().d).join(""));
+cache[x.id]=URL.createObjectURL(new Blob([Uint8Array.from(bin,c=>c.charCodeAt(0))],{type}));
+}
+au.src=cache[x.id];await au.play();
+}catch(e){alert("গানটা চালানো যায়নি");}
+b.textContent="🎶 "+name;
+};
+box.append(b);
+});
+});
+const refresh=()=>{try{applySite();updateBirthday();}catch(e){console.error(e);}};
+onSnapshot(doc(db,"site","content"),s=>{
+if(!s.exists()){gateEl.hidden=true;return;}
+const {photos,...data}=s.data();
+Object.assign(window.SITE,data);refresh();gate();
+},()=>{msg.textContent="লোড করা যায়নি। পরে আবার চেষ্টা করো।";});
+onSnapshot(collection(db,"photos"),s=>{
+if(s.empty) return;
+window.SITE.photos=s.docs.map(d=>d.data().src);refresh();
+});
+</script>
+<style>
+h1{background:linear-gradient(90deg,#fff,var(--c3),#ffe9a8,var(--c3),#fff);background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 0 10px var(--c3));animation:shine 4s linear infinite}
+@keyframes shine{to{background-position:-200%}}
+section[data-page]:not([hidden]){animation:pop .6s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes pop{from{opacity:0;transform:translateY(24px) scale(.96)}}
+.profile{animation:halo 2.5s ease-in-out infinite alternate}
+@keyframes halo{to{box-shadow:0 0 40px var(--c3),0 0 90px var(--c2)}}
+button{position:relative;overflow:hidden}
+button::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(90deg,transparent,#fff7,transparent);transform:skewX(-20deg);animation:sweep 3.5s infinite}
+@keyframes sweep{60%,100%{left:130%}}
+.spark{position:fixed;pointer-events:none;z-index:40;font-size:18px}
+@media(prefers-reduced-motion:reduce){*,*::after{animation:none!important}}
+</style>
+<script>
+(function(){
+if(matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+function burst(x,y,n,spread){
+for(let i=0;i<n;i++){
+const s=document.createElement("span");s.className="spark";
+s.textContent=["✨","💜","💖","⭐","🌸"][i%5];
+s.style.left=x+"px";s.style.top=y+"px";document.body.append(s);
+const a=Math.random()*6.28,r=30+Math.random()*spread;
+s.animate([{transform:"translate(-50%,-50%)",opacity:1},{transform:`translate(${Math.cos(a)*r}px,${Math.sin(a)*r+40}px) rotate(200deg)`,opacity:0}],{duration:900,easing:"ease-out"}).onfinish=()=>s.remove();
+}
+}
+document.addEventListener("click",e=>{
+const big=e.target.closest('[onclick="enterApp()"],[onclick="surprise()"],[onclick="revealMessage()"]');
+burst(e.clientX,e.clientY,big?36:7,big?190:50);
+});
+})();
+</script>
+<style>
+#love{position:fixed;inset:0;z-index:35;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;pointer-events:none;font:700 46px 'Baloo Da 2',sans-serif;color:#fff;text-shadow:0 0 12px var(--c3),0 0 30px var(--c3),0 0 60px var(--c2);animation:love 3.5s ease forwards}
+@keyframes love{0%{opacity:0;transform:scale(.3)}20%{opacity:1;transform:scale(1.15)}35%,80%{opacity:1;transform:scale(1)}100%{opacity:0;transform:translateY(-60px)}}
+</style>
+<script>
+document.querySelector('[onclick="enterApp()"]').addEventListener("click",()=>{
+const d=document.createElement("div");d.id="love";d.textContent=SITE.texts.love;
+document.body.append(d);setTimeout(()=>d.remove(),3500);
+});
+</script>
+</body>
+
+</html>

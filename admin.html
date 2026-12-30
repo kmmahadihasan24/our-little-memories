@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin Panel</title>
+<style>
+/* ===== ডিজাইন: রং বদলাতে --c1 --c2 --c3 বদলাও। নিচের নিয়ম ওপরেরটাকে বাতিল করে ===== */
+body{font-family:'Baloo Da 2',sans-serif;background:#eee8fa;color:#2b1b4a;max-width:520px;margin:auto;padding:16px}
+label{display:block;margin-top:14px;font-weight:600}
+input,textarea{width:100%;box-sizing:border-box;padding:10px;border:1px solid #6d3fd1;border-radius:8px;font:inherit}
+textarea{min-height:110px}
+button{padding:10px 16px;border:0;border-radius:8px;background:#6d3fd1;color:#fff;font:inherit;margin-top:8px}
+.ph{display:inline-block;margin:8px 8px 0 0;text-align:center}
+.ph img{display:block;width:90px;height:90px;object-fit:cover}
+
+:root{--c1:#12002f;--c2:#8b2cf5;--c3:#ff3dbb}
+body{color:#fff;min-height:100vh;background:linear-gradient(135deg,var(--c1),var(--c2),var(--c1),var(--c3));background-size:300% 300%;animation:flow 16s ease infinite}
+@keyframes flow{50%{background-position:100% 100%}}
+h1,h3{text-align:center;text-shadow:0 0 10px var(--c3),0 0 26px var(--c2)}
+h3{margin-top:30px}
+#login,#panel{background:#ffffff14;backdrop-filter:blur(10px);border:1px solid #ffffff40;border-radius:22px;padding:18px;box-shadow:0 0 14px var(--c3),0 0 36px var(--c2)}
+#login[hidden],#panel[hidden]{display:none}
+input,textarea{background:#0006;color:#fff;border:1px solid var(--c3);border-radius:14px;margin-top:8px;outline:none}
+input:focus,textarea:focus{box-shadow:0 0 14px var(--c3)}
+input[type=checkbox]{accent-color:var(--c3);box-shadow:none}
+input[type=file]::file-selector-button{background:var(--c2);color:#fff;border:0;border-radius:20px;padding:6px 12px}
+button{background:linear-gradient(100deg,var(--c2),var(--c3));border-radius:30px;box-shadow:0 0 16px var(--c3);margin-right:8px}
+button:active{transform:scale(.96)}
+#sv{position:sticky;bottom:12px;width:100%;margin:18px 0 8px;padding:14px;z-index:5}
+.ph img{border-radius:14px;box-shadow:0 0 12px var(--c3)}
+@media(prefers-reduced-motion:reduce){body{animation:none}}
+details{background:#0004;border:1px solid var(--c3);border-radius:16px;padding:12px;margin-top:12px}
+summary{cursor:pointer;font-weight:600}
+</style></head><body>
+<h1>💜 Admin Panel</h1>
+<div id="login">
+<input id="em" type="email" placeholder="ইমেইল">
+<input id="pw" type="password" placeholder="পাসওয়ার্ড">
+<button id="in">লগইন</button>
+</div>
+<div id="panel" hidden>
+<div id="f"></div>
+<label>প্রোফাইল ছবি বদলাও</label><input type="file" accept="image/*" id="pf">
+<label>গ্যালারিতে ছবি যোগ করো</label><input type="file" accept="image/*" multiple id="gf">
+<div id="g"></div>
+<details><summary>🎵 গান আপলোড (প্রতিটা ৮ MB-এর মধ্যে)</summary>
+<input type="file" accept="audio/*" id="af"><p id="ust"></p><div id="ul"></div></details>
+<button id="sv">সেভ করো</button>
+<button id="out">লগআউট</button>
+</div>
+
+<!-- ===== Firebase কনফিগ: নিজের প্রজেক্ট বদলালে শুধু এখানে বদলাও (index.html ও admin.html দুই জায়গায়) ===== -->
+<script>
+window.FB_CONFIG={
+  apiKey:"AIzaSyAu52M49yUK4M2YNVNN84OtakwNsk14Y3k",
+  authDomain:"our-little-memories-ee257.firebaseapp.com",
+  projectId:"our-little-memories-ee257",
+  storageBucket:"our-little-memories-ee257.firebasestorage.app",
+  messagingSenderId:"83205649903",
+  appId:"1:83205649903:web:36bc6a1de94405766db21a"
+};
+</script>
+
+
+<!-- ===== শুরুর লেখা, ছবি, গান, রং: অ্যাডমিন থেকে একবার সেভ করলে সেভ করা তথ্যই দেখাবে ===== -->
+<script>
+window.SITE={
+ "message": "প্রিয় সাগরিকা (পেত্নী), 💜\n\nজানিস, জীবনের পথে কত মানুষের সঙ্গেই তো পরিচয় হয়, কত মানুষ আসে আবার সময়ের সঙ্গে হারিয়েও যায়। কিন্তু কিছু মানুষ থাকে, যারা অজান্তেই মনের একটা বিশেষ জায়গা দখল করে নেয়। তুই ঠিক তেমনই একজন।\n\nহয়তো আমাদের কখনো অভিমান হয়, কখনো মন খারাপ, কখনো ছোটখাটো ভুল বোঝাবুঝিও হয়। তবুও চাই, এসবের ঊর্ধ্বে আমাদের বন্ধুত্বটা সুন্দরভাবে টিকে থাকুক।\n\nআমি চাই, তোর জীবনের প্রতিটি সকাল নতুন আশার আলো নিয়ে আসুক। তোর মুখের হাসিটা কখনো হারিয়ে না যাক। তোর ছোট-বড় সব স্বপ্ন একদিন পূরণ হোক। জীবনের প্রতিটি পথে তুই খুঁজে পাস সুখ, শান্তি আর সফলতা।\n\nএকটা কথা মনে রাখিস, সময়ের সঙ্গে অনেক কিছু বদলে যেতে পারে, কিন্তু আমাদের একসঙ্গে কাটানো সুন্দর মুহূর্তগুলো যেন কখনো পুরোনো না হয়।\n\nতুই ভালো থাকিস, নিজের যত্ন নিস আর সবসময় হাসিখুশি থাকিস।\n\nকিছু বন্ধুত্বের কোনো বিশেষ সংজ্ঞা হয় না, শুধু মনের মধ্যে তাদের জন্য একটা সুন্দর জায়গা থাকে। তুই আমার কাছে তেমনই একজন বন্ধু। 🌸\n\n— ইতি,\nতোর বন্ধু মাহাদী 💜",
+ "surprises": [
+  "তোর হাসিটা সবসময় এমনই সুন্দর থাকুক! 💜",
+  "তোর জীবনে আসুক অনেক আনন্দ ও সফলতা! ✨",
+  "বন্ধুত্ব মানে বিশ্বাস, সম্মান আর সুন্দর স্মৃতি। 🤝",
+  "You are a wonderful friend, Sagorika! 🌸",
+  "Keep smiling and keep shining! 💗",
+  "এই ছোট্ট জগৎটা শুধু তোর জন্য! 🎀"
+ ],
+ "photos": [
+  "memory1.jpg",
+  "memory2.jpg",
+  "memory3.jpg",
+  "memory4.jpg"
+ ],
+ "music": "hua hai aj pehlibar.mp3",
+ "texts": {
+  "t01": "Welcome Sagorika!",
+  "t02": "A Beautiful Friendship\nA Thousand Memories",
+  "t03": "Enter My World 💖",
+  "t04": "💜 Bestie Forever",
+  "t05": "A Beautiful Friendship, A Thousand Memories",
+  "t06": "Hey, Sagorika! 💗",
+  "t07": "কিছু মানুষ জীবনে আসে, আর সাধারণ মুহূর্তগুলোকে স্মৃতিতে পরিণত করে।",
+  "t08": "Our Memories ✨",
+  "t09": "♾️ Our Friendship",
+  "t10": "∞",
+  "t11": "Forever",
+  "t12": "No End",
+  "t13": "Our Bond",
+  "t14": "No Beginning, No Ending. Just Forever! 💜",
+  "t15": "🎂 Sagorika's Birthday",
+  "t16": "💌 A Secret Message",
+  "t17": "তোর জন্য একটা বিশেষ মেসেজ...",
+  "t18": "Open My Message 💌",
+  "t19": "📸 Memories Gallery",
+  "t20": "কিছু মুহূর্ত, কিছু স্মৃতি...",
+  "t21": "🎵 Our Music Corner",
+  "t22": "একটু গান, একটু স্মৃতি...",
+  "t23": "📖 Digital Diary",
+  "t24": "তোমার মনের কথা বা স্মৃতি লিখে রাখো।",
+  "t25": "Save Memory 💜",
+  "t26": "🎀 Friendship Quiz",
+  "t27": "আমাদের বন্ধুত্বের সবচেয়ে সুন্দর বিষয় কোনটি?",
+  "t28": "বিশ্বাস",
+  "t29": "হাসি ও মজা",
+  "t30": "সবগুলোই",
+  "t31": "🎁 A Little Surprise",
+  "t32": "তোর জন্য একটা বিশেষ বার্তা আছে...",
+  "t33": "Open Surprise 🎉",
+  "t34": "🤝 Our Friendship Promises",
+  "t35": "Bestie Forever 💜",
+  "t36": "Made with friendship by Mahadi\nFor Sagorika Jannat ✨",
+  "t37": "Home",
+  "t38": "Memories",
+  "t39": "Message",
+  "t40": "Diary",
+  "t41": "Surprise",
+  "quizRight": "একদম ঠিক! আমাদের বন্ধুত্বের সবকিছুই সুন্দর! 💜",
+  "quizWrong": "সুন্দর উত্তর! তবে সবগুলোই আমাদের বন্ধুত্বের অংশ। 😊",
+  "until": "Until Sagorika's Birthday",
+  "greet": "শুভ জন্মদিন, সাগরিকা!",
+  "placeholder": "আজকের স্মৃতিটা লিখে রাখো...",
+  "del_": "Delete",
+  "love": "Love U dost 💜"
+ },
+ "colors": [
+  "#12002f",
+  "#8b2cf5",
+  "#ff3dbb"
+ ]
+};
+</script>
+
+<!-- ===== Firebase-এর কাজ (পড়া/সেভ) ===== -->
+<script type="module">
+const D=window.SITE,$=id=>document.getElementById(id);
+if(!D) document.body.textContent="content.js ফাইলটা একই ফোল্ডারে রাখো।";
+D.songs??=[D.music];
+D.tagline??="তোমার জন্য ছোট্ট একটা সুন্দর পৃথিবী...";
+D.birthday??="2009-01-25";
+D.profile??="sagorika.png";
+D.promises??=["সবসময় একে অপরকে সম্মান করব।","ভুল বোঝাবুঝি হলে কথা বলে সমাধান করব।","একে অপরের ভালো চাইব।","সুন্দর স্মৃতিগুলো মনে রাখব।"];
+const fields={birthday:"জন্মতারিখ",tagline:"ছোট্ট লাইন",message:"গোপন মেসেজ",surprises:"সারপ্রাইজ (প্রতি লাইনে একটা)",promises:"প্রতিশ্রুতি (প্রতি লাইনে একটা)",songs:"গান (প্রতি লাইনে: নাম | ফাইলের নাম বা mp3 লিংক)"};
+function shrink(file){
+return new Promise((ok,no)=>{
+const i=new Image();
+i.onload=()=>{
+const s=Math.min(1,900/Math.max(i.width,i.height));
+const c=document.createElement("canvas");
+c.width=i.width*s;c.height=i.height*s;
+c.getContext("2d").drawImage(i,0,0,c.width,c.height);
+URL.revokeObjectURL(i.src);
+ok(c.toDataURL("image/jpeg",.8));
+};
+i.onerror=no;i.src=URL.createObjectURL(file);
+});
+}
+const V="https://www.gstatic.com/firebasejs/13.4.0/";
+const {initializeApp}=await import(V+"firebase-app.js");
+const A=await import(V+"firebase-auth.js");
+const F=await import(V+"firebase-firestore.js");
+const app=initializeApp(window.FB_CONFIG),auth=A.getAuth(app),db=F.getFirestore(app);
+const ref=F.doc(db,"site","content"),col=F.collection(db,"photos");
+const fail=e=>alert("হয়নি: "+e.code);
+function form(){
+$("f").innerHTML="";
+for(const k in fields){
+const list=Array.isArray(D[k]);
+const l=document.createElement("label");l.textContent=fields[k];
+const el=document.createElement(list||k==="message"?"textarea":"input");
+if(k==="birthday") el.type="date";
+el.value=list?D[k].join("\n"):D[k];
+el.oninput=()=>D[k]=list?el.value.split("\n").filter(x=>x.trim()):el.value;
+$("f").append(l,el);
+}
+const head=t=>{const x=document.createElement("h3");x.textContent=t;$("f").append(x);};
+head("সিক্রেট কোড");
+const code=document.createElement("input");code.id="newCode";code.placeholder=D.lock?"কোড চালু আছে। বদলাতে নতুন কোড লেখো":"নতুন কোড লেখো";
+const off=document.createElement("button");off.textContent="কোড বন্ধ করো";off.onclick=()=>{D.lock="";code.value="";alert("এবার সেভ করো");};
+$("f").append(code,off);
+head("সেকশন দেখাবে");
+D.hidden??=[];
+["ছবি ও স্বাগত","বন্ধুত্ব","জন্মদিন","মেসেজ","গ্যালারি","গান","ডায়েরি","কুইজ","সারপ্রাইজ","প্রতিশ্রুতি"].forEach((n,i)=>{
+const l=document.createElement("label"),c=document.createElement("input");
+c.type="checkbox";c.style.width="auto";c.checked=!D.hidden.includes(i);
+c.onchange=()=>D.hidden=c.checked?D.hidden.filter(x=>x!==i):[...D.hidden,i];
+l.append(c," "+n);$("f").append(l);
+});
+head("আইকন: Home, Memories, Message, Diary, Surprise, স্বাগত");
+D.icons??=["🏠","📸","💌","📖","🎁","💌"];
+D.icons.forEach((v,i)=>{const e=document.createElement("input");e.value=v;e.oninput=()=>D.icons[i]=e.value;$("f").append(e);});
+head("নতুন কার্ড (প্রতি লাইনে: শিরোনাম | লেখা)");
+const ex=document.createElement("textarea");ex.value=(D.extra||[]).join("\n");
+ex.oninput=()=>D.extra=ex.value.split("\n").filter(x=>x.trim());$("f").append(ex);
+head("রং");
+D.colors.forEach((c,i)=>{const e=document.createElement("input");e.type="color";e.value=c;e.style.height="44px";e.oninput=()=>D.colors[i]=e.value;$("f").append(e);});
+head("ওয়েবসাইটের সব লেখা");
+for(const k in D.texts){
+const e=document.createElement("textarea");e.style.minHeight="48px";
+e.value=D.texts[k];e.oninput=()=>D.texts[k]=e.value;$("f").append(e);
+}
+}
+function group(){
+let box;
+const make=t=>{const d=document.createElement("details"),s=document.createElement("summary");s.textContent=t;d.append(s);return d;};
+[...$("f").children].forEach(e=>{
+if(e.tagName==="H3"){box=make(e.textContent);e.replaceWith(box);return;}
+if(e.tagName==="LABEL"&&e.parentNode===$("f")&&!e.querySelector("input")&&(!box||e.nextElementSibling?.matches("input,textarea"))){
+box=make(e.textContent);e.replaceWith(box);return;
+}
+box.append(e);
+});
+if($("media")) return;
+const m=make("ছবি");m.id="media";
+const first=$("pf").previousElementSibling;
+const items=[first,$("pf"),$("gf").previousElementSibling,$("gf"),$("g")];
+$("f").after(m);m.append(...items);
+const v=make("👀 কে কখন ঢুকেছে"),list=document.createElement("div");list.id="vl";v.append(list);m.after(v);
+}
+async function visits(){
+const s=await F.getDocs(F.query(F.collection(db,"visits"),F.orderBy("at","desc"),F.limit(50)));
+$("vl").textContent=s.empty?"এখনো কেউ ঢোকেনি।":"";
+s.forEach(x=>{const p=document.createElement("p");p.textContent=x.data().at?.toDate().toLocaleString("bn-BD")||"";$("vl").append(p);});
+}
+async function songList(){
+const s=await F.getDocs(F.collection(db,"songs"));
+$("ul").innerHTML="";
+s.forEach(x=>{
+const p=document.createElement("p"),b=document.createElement("button");
+p.textContent=x.data().name+" ";b.textContent="মুছো";
+b.onclick=async()=>{
+if(!confirm("গানটা মুছবে?")) return;
+try{
+for(let i=0;i<x.data().n;i++) await F.deleteDoc(F.doc(db,"chunks",x.id+"_"+i));
+await F.deleteDoc(x.ref);await songList();
+}catch(e){fail(e);}
+};
+p.append(b);$("ul").append(p);
+});
+}
+$("af").onchange=async e=>{
+const f=e.target.files[0];
+if(!f) return;
+if(f.size>8*1024*1024){alert("ফাইলটা ৮ MB-এর বড়");return;}
+try{
+const url=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(f);});
+const data=url.split(",")[1],size=700000,n=Math.ceil(data.length/size);
+const ref=F.doc(F.collection(db,"songs"));
+for(let i=0;i<n;i++){
+$("ust").textContent="আপলোড হচ্ছে "+(i+1)+"/"+n;
+await F.setDoc(F.doc(db,"chunks",ref.id+"_"+i),{d:data.slice(i*size,(i+1)*size)});
+}
+await F.setDoc(ref,{name:f.name.replace(/\.[^.]+$/,""),n,type:f.type||"audio/mpeg"});
+$("ust").textContent="আপলোড শেষ ✅";await songList();
+}catch(x){$("ust").textContent="";fail(x);}
+e.target.value="";
+};
+async function draw(){
+const snap=await F.getDocs(col);
+$("g").innerHTML="";
+snap.forEach(p=>{
+const d=document.createElement("div");d.className="ph";
+const i=new Image();i.src=p.data().src;i.alt="ছবি";
+const b=document.createElement("button");b.textContent="মুছো";
+b.onclick=()=>{if(confirm("ছবিটা মুছবে?")) F.deleteDoc(p.ref).then(draw,fail);};
+d.append(i,b);$("g").append(d);
+});
+}
+$("in").onclick=()=>A.signInWithEmailAndPassword(auth,$("em").value,$("pw").value).catch(fail);
+$("out").onclick=()=>A.signOut(auth);
+A.onAuthStateChanged(auth,async u=>{
+$("login").hidden=!!u;$("panel").hidden=!u;
+if(!u) return;
+try{
+const s=await F.getDoc(ref);
+if(s.exists()){const x=s.data();Object.assign(D,x,{texts:{...D.texts,...x.texts}});}
+D.colors?.forEach((c,i)=>document.documentElement.style.setProperty("--c"+(i+1),c));
+form();group();await draw();await visits();await songList();
+}catch(e){fail(e);}
+});
+$("sv").onclick=async()=>{const t=$("newCode").value.trim();
+if(t) D.lock=[...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t)))].map(b=>b.toString(16).padStart(2,"0")).join("");const {photos,...data}=D;F.setDoc(ref,data).then(()=>alert("সেভ হয়েছে ✅"),fail);};
+$("pf").onchange=async e=>{
+if(e.target.files[0]){D.profile=await shrink(e.target.files[0]);alert("ছবি নেওয়া হয়েছে, এবার সেভ করো");}
+};
+$("gf").onchange=async e=>{
+try{
+for(const f of e.target.files) await F.addDoc(col,{src:await shrink(f)});
+await draw();
+}catch(x){fail(x);}
+e.target.value="";
+};
+</script></body></html>
